@@ -59,10 +59,11 @@ ELMOD-16/ │ ├── README.md ├── LICENSE ├── requirements.txt �
 pip install -r requirements.txt
 python examples/run_v1_demo.py
 python examples/run_v2_demo.py
-
+```
 
 ---
-Citation
+
+## Citation
 
 Riley, J.H. (2025). ELMOD-16 v1.0: Evolutionary Light Modulation Discovery Framework (16-Point).
 Independent Researcher (UK).
