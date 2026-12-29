@@ -82,3 +82,15 @@ The documentation, research specification PDF, and descriptive materials are ava
 Commercial Licensing:
 Commercial use of any part of ELMOD-16 (code, documentation, research outputs, or derivative works) requires a commercial license agreement.
 Contact: jakeriley407@gmail.com
+
+---
+
+## Experimental, known issues
+
+ELMOD-16 is experimental. Known issues found in a local check on 29 Dec 2026:
+
+- **Nested package.** The modules are in `elmod16/elmod16/`, one level deeper than `import elmod16` expects. From the repository root, `import elmod16` loads the outer `elmod16/__init__.py`, and the examples fail with `ModuleNotFoundError: No module named 'elmod16'`.
+- **Broken example imports.** With `PYTHONPATH=elmod16`, `elmod16/examples/run_v1_demo.py` fails with `cannot import name 'run_v1_demo' from 'elmod16.v1_engine'`, and `elmod16/examples/examples/snr_sweep.py` fails with `cannot import name 'evolutionary_engine_v1'`. `elmod16/examples/examples/run_v1_demo.py` ran. `elmod16/examples/examples/run_v2_demo.py` gave no output and was stopped after 300 seconds, so it is not confirmed working.
+- **Spec stub.** `docs/ELMOD-16_v1.0_Spec.pdf` is a 24-byte text stub ("# ELMOD-16 core package"), not a PDF. The real 2-page specification PDF is attached to release v1.0.0.
+- The folder tree and run commands in "Repository Structure" and "How to Run" above do not match the files in the repository.
+- The code has no fixed random seeds, so runs are not reproducible as the README says.
